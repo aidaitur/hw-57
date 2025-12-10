@@ -1,4 +1,5 @@
 import {useState} from "react";
+import {toast} from "react-toastify";
 
 interface Props {
     addDish:(newDish: IDish) => void;
@@ -23,14 +24,21 @@ const DishForm: React.FC<Props> = ({addDish}) => {
     const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         if ((form.price === 0 || form.price < 0 ) && form.name.trim().length === 0) {
+            toast.error('Please fill name and price fields');
 
-            alert('Please fill name and price fields');
         } else {
             addDish({
                 ...form,
                 price:Number(form.price),
                 id:String(new Date().toISOString()),
             });
+            setForm({
+                name: '',
+                description: '',
+                image: '',
+                price: 0,
+            });
+            toast.success('Dish created successfully');
         }
 
     };
