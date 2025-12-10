@@ -1,9 +1,13 @@
+import DishItem from "./DishItem/DishItem.tsx";
 
-const Dishes = () => {
+interface Props {
+    dishes: IDish[];
+}
+const Dishes: React.FC<Props> = ({dishes}) => {
     return (
-        <div>
-
-        </div>
+        <>
+            {dishes.map(dish => <DishItem key={dish.id} dish={dish}/>)}
+        </>
     );
 };
 
