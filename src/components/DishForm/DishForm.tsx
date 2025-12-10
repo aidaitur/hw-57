@@ -1,7 +1,7 @@
 import {useState} from "react";
 
 interface Props {
-    addDish:(newDish: DishMutation) => void;
+    addDish:(newDish: IDish) => void;
 }
 
 const DishForm: React.FC<Props> = ({addDish}) => {
@@ -22,7 +22,17 @@ const DishForm: React.FC<Props> = ({addDish}) => {
 
     const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        addDish(form);
+        if ((form.price === 0 || form.price < 0 ) && form.name.trim().length === 0) {
+
+            alert('Please fill name and price fields');
+        } else {
+            addDish({
+                ...form,
+                price:Number(form.price),
+                id:String(new Date().toISOString()),
+            });
+        }
+
     };
 
     return (
@@ -39,6 +49,7 @@ const DishForm: React.FC<Props> = ({addDish}) => {
                         onChange={onInputChange}
                         id="name"
                         className="form-control"
+                        required
                     />
                 </div>
 
@@ -74,6 +85,7 @@ const DishForm: React.FC<Props> = ({addDish}) => {
                         onChange={onInputChange}
                         id="price"
                         className="form-control"
+                        required
                     />
                 </div>
 
