@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { toast } from "react-toastify";
-import type { IUser, UserMutation } from "../../types";
+import type { IUser, UserMutation } from "../../types.ts";
 
 
 

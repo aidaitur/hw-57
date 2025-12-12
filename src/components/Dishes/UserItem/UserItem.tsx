@@ -1,5 +1,5 @@
 import React from "react";
-import type { IUser } from "../../../types.d";
+import type { IUser } from "../../../types.ts";
 
 
 interface Props {

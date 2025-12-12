@@ -1,5 +1,5 @@
 import UserItem from "./UserItem/UserItem";
-import type { IUser } from "../../types.d";
+import type { IUser } from "../../types.ts";
 
 
 interface Props {
