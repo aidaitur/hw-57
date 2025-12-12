@@ -19,7 +19,7 @@ const UserItem: React.FC<Props> = ({ user }) => {
 
     return (
         <div className="card mb-2">
-            <div className="row">
+            <div className="row p-3">
                 <div className="col-sm-4" style={imageStyle}></div>
 
                 <div className="col-sm-8">
